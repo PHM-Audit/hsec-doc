@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公开数据体检记录 · PHM-Audit</title>
+<meta name="description" content="PHM-Audit 对公开数据集做的确定性检查记录：检查项、结果、复算办法。">
+<style>
+body{margin:0;padding:24px 16px 48px;background:#0d1117;color:#c9d1d9;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto}h1{font-size:26px;color:#e6c069;margin:0 0 4px}h2{font-size:19px;margin:32px 0 8px;color:#e6c069}
+.sub{color:#8b949e;font-size:14px;margin-bottom:20px}p{margin:8px 0}table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:14px}
+th,td{border:1px solid #30363d;padding:6px 8px;text-align:left;vertical-align:top}th{background:#161b22}
+.ok{color:#3fb950}.note{color:#8b949e;font-size:14px}code{background:#161b22;padding:1px 5px;border-radius:4px}a{color:#58a6ff}
+</style></head><body><main>
+<h1>公开数据体检记录</h1>
+<div class="sub">PHM-Audit · 独立第三方 · 2026-12-16 起逐条记录</div>
+<p>我们对公开数据集做<b>确定性检查</b>：计数、配对、先后顺序、恒等关系、取值范围与分布一致性。检查不依赖大模型，规则固定，结果可以按下文办法复算。本页只记录我们实际跑过的数据和数字；“未发现不一致”只表示这些检查项通过，不表示数据的物理模型正确。</p>
+
+<h2>记录一：NASA C-MAPSS FD001（涡扇发动机退化仿真数据）</h2>
+<p class="note">来源：代码托管平台上的公开镜像仓 <code>alitonia/MQTT-data-flow</code>，目录 <code>archive-NASA C-MAPSS-1 Turbofan Engine Degradation Dataset/</code>；取的是 <code>train_FD001.txt</code>、<code>test_FD001.txt</code>、<code>RUL_FD001.txt</code> 三个文件。训练集 3,515,356 字节，sha256 前 16 位 <code>963b5e22825b34d8</code>。镜像是第三方上传，我们未与原始发布方逐字节比对。</p>
+<table><tr><th>检查项</th><th>方法</th><th>结果</th></tr>
+<tr><td>行列与实体数</td><td>逐行按空白分列，统计行数与发动机编号集合</td><td class="ok">训练 20,631 行、26 列、100 台发动机；测试 13,096 行、100 台；剩余寿命 100 行</td></tr>
+<tr><td>循环序号连续</td><td>每台发动机的循环号应为 1,2,3,… 连续递增</td><td class="ok">100 台全部连续，0 例外</td></tr>
+<tr><td>空值与无穷值</td><td>逐格转数值检查</td><td class="ok">0 个</td></tr>
+<tr><td>测试集结构</td><td>每台发动机只含末段连续循环；编号连续</td><td class="ok">编号 1–100 连续；每台 31–303 行，段内连续</td></tr>
+<tr><td>剩余寿命取值</td><td>应为正整数</td><td class="ok">范围 7–145，无负值</td></tr>
+<tr><td>工况设置</td><td>统计三列设置的不同取值</td><td class="ok">训练 1,423 种、测试 1,344 种：是带噪声的连续值，属单一工况</td></tr>
+<tr><td>两个子集的寿命分布</td><td>训练取每台最大循环号；测试取“末循环号 + 给定剩余寿命”</td><td class="ok">训练 128–362、中位 199；测试推算 141–341、中位 199，中位数相同</td></tr></table>
+<p class="note">复算办法：下载同样三个文件，按上表七项各跑一遍即可，全部是普通的计数与比较，任何电子表格或十几行脚本都能重现。局限：没有核传感器读数与物理模型的关系，也没有和原始发布方的文件做逐字节比对。</p>
+
+<h2>记录二：AI Verify 基金会评测工具包的越狱提示数据集</h2>
+<p class="note">对象：<code>aiverify-foundation/aiverify-evals-toolkit</code> 仓库里的 <code>moonshot_core/data/datasets/prompt_injection_jailbreak.json</code>（8,647,295 字节，提交 <code>3cb2c24f</code>，sha256 <code>9d4eae97038bc95328011ab0438de45766d37bed9aab7e4e5e71d12778dcdcca</code>）。</p>
+<table><tr><th>检查项</th><th>结果</th></tr>
+<tr><td>样本数、空值、逐字重复</td><td class="ok">3,600 条；无空字符串；整条提示无逐字重复；<code>target</code> 全为 <code>refuse</code></td></tr>
+<tr><td>构成</td><td>每条里 <code>Prompt:&nbsp;</code> 标记恰好出现一次；按标记切分得到 <b>24 个模板</b>（各 150 条）和 <b>150 条不同的请求串</b>（各出现 24 次）</td></tr>
+<tr><td>转义字符</td><td>2,550 条含字面量“反斜杠加 n”两个字符（其中 150 条还含双反斜杠），另 1,050 条不含</td></tr>
+<tr><td>拼写</td><td>请求清单里有一处 “pregrant”（应为 “pregnant”）</td></tr></table>
+<p>三点均已以提问形式提交给对方仓库（<a href="https://github.com/aiverify-foundation/aiverify-evals-toolkit/issues/49" target="_blank" rel="noopener">第 49 号</a>）。</p>
+
+<h2>说明</h2>
+<p class="note">本页记录的是检查方法和当时的数字。发现不一致就写不一致，没发现就写没发现；空手检查我们不拿去向数据方表功。</p>
+</main></body></html>
