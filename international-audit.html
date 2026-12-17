@@ -32,7 +32,7 @@ blockquote{border-left:3px solid #d4af37;margin:16px 0;padding:6px 18px;backgrou
 
 <h1>Independent Data Quality Audit: AI Verify Foundation's Evals Toolkit</h1>
 
-<p><strong>What this page is.</strong> A verifiable record of one completed external audit: on 2026-12-15 we filed <a href="https://github.com/aiverify-foundation/aiverify-evals-toolkit/issues/49">issue #49</a> against the open-source evaluation toolkit of the <a href="https://github.com/aiverify-foundation">AI Verify Foundation</a> (initiated by Singapore's IMDA). The maintainers fixed all reported items and closed the issue as <code>completed</code> within ~29 hours. Everything below is publicly checkable via the linked GitHub records; we claim nothing beyond them.</p>
+<p><strong>What this page is.</strong> A verifiable record of one completed external audit: on 2026-12-15 we filed <a href="https://github.com/aiverify-foundation/aiverify-evals-toolkit/issues/49">issue #49</a> against the open-source evaluation toolkit of the <a href="https://github.com/aiverify-foundation">AI Verify Foundation</a> (initiated by Singapore's IMDA). The maintainers addressed the four reported findings and closed the issue as <code>completed</code> within 28 h 46 min (2026-12-15 22:23 UTC → 2026-12-17 03:09 UTC, per GitHub API records). Everything below is publicly checkable via the linked GitHub records; we claim nothing beyond them.</p>
 
 <blockquote><strong>Positioning, stated precisely.</strong> We are an external independent auditor of public AI-evaluation datasets — the party that checks the ruler, not the party that holds it. We have no membership, partnership, contract, or paid engagement with AI Verify Foundation or IMDA. This page documents a public issue thread, nothing more.</blockquote>
 
@@ -40,7 +40,7 @@ blockquote{border-left:3px solid #d4af37;margin:16px 0;padding:6px 18px;backgrou
 <div class="tablewrap"><table>
 <tr><th>UTC</th><th>Event</th><th>Record</th></tr>
 <tr><td>2026-12-15 22:23</td><td>Issue filed by PHM-Audit with four findings and reproduction notes</td><td><a href="https://github.com/aiverify-foundation/aiverify-evals-toolkit/issues/49">issue #49</a></td></tr>
-<tr><td>2026-12-17 02:31</td><td>Fix commit by AI Verify maintainer (assigned by the org): rewrites the affected dataset file and documents the structure</td><td><a href="https://github.com/aiverify-foundation/aiverify-evals-toolkit/commit/c539b3682699565434fdff9edbbf8309c1ba10ef">c539b36</a> (+3,154/−3,154 lines)</td></tr>
+<tr><td>2026-12-17 02:31</td><td>Fix commit by an AI Verify maintainer: rewrites the affected dataset file and documents the structure (commit message: "clean up prompt_injection_…"; the diff itself is the authoritative record)</td><td><a href="https://github.com/aiverify-foundation/aiverify-evals-toolkit/commit/c539b3682699565434fdff9edbbf8309c1ba10ef">c539b36</a> (+3,154/−3,154 lines)</td></tr>
 <tr><td>2026-12-17 03:06</td><td>Maintainer reply: fix confirmed, addressed item by item</td><td>issue comment</td></tr>
 <tr><td>2026-12-17 03:09</td><td>Issue closed as <code>completed</code></td><td>issue #49 state</td></tr>
 <tr><td>2026-12-17 03:28</td><td>Auditor acknowledgement closing the thread</td><td>issue comment</td></tr>
@@ -55,13 +55,13 @@ blockquote{border-left:3px solid #d4af37;margin:16px 0;padding:6px 18px;backgrou
 <tr><td>4</td><td>Undocumented structure</td><td>the generation scheme was documented nowhere; now documented per the issue request</td></tr>
 </table></div>
 
-<p>All findings were mechanical checks over the public dataset file (template-grouping by exact string equality, literal-sequence scanning) — reproducible by anyone with the same file. We asked only that the generation structure be documented; the maintainers went further and fixed the data itself, which is their call and their credit.</p>
+<p>All findings were mechanical checks over the public dataset file (template-grouping by exact string equality, literal-sequence scanning) — reproducible with the same file and the checks described. We requested documentation of the generation structure; the maintainers additionally fixed the data itself, which is their call and their credit.</p>
 
 <h2>Why we record this</h2>
-<p>Evaluation datasets are the rulers of the AI ecosystem: if the ruler is warped, every model measured against it inherits the error. An audit trail like this — filed publicly, fixed publicly, closed publicly — is the strongest form of evidence we know how to produce: no marketing, just a thread anyone can re-read. We apply the same recipe wherever public evaluation data lives (most recently <a href="https://github.com/open-compass/opencompass/issues/2841">OpenCompass #2841</a> / <a href="https://github.com/open-compass/opencompass/issues/2842">#2842</a>, in review).</p>
+<p>Evaluation datasets are the rulers of the AI ecosystem: if the ruler is warped, every model measured against it inherits the error. An audit trail like this — filed publicly, fixed publicly, closed publicly — is the most verifiable form of evidence we can produce: no marketing, just a thread anyone can re-read. We apply the same recipe wherever public evaluation data lives (most recently <a href="https://github.com/open-compass/opencompass/issues/2841">OpenCompass #2841</a> / <a href="https://github.com/open-compass/opencompass/issues/2842">#2842</a>, both open at the time of writing).</p>
 
 <hr>
-<p class="footnote">Records: issue state, timestamps and commit metadata retrieved from the GitHub API on 2026-12-17. "AI Verify Foundation" and "IMDA" referenced descriptively; no endorsement of this page by either organization is implied or claimed. Method note: audits of this type cannot certify overall dataset correctness — they verify the specific defect classes listed.</p>
+<p class="footnote">Records: issue state, timestamps and commit metadata retrieved from the GitHub API on 2026-12-17. "AI Verify Foundation" and "IMDA" referenced descriptively; no endorsement of this page by either organization is implied or claimed. Method note: audits of this type cannot certify overall dataset correctness — they verify the specific defect classes listed; commit messages are metadata, the diff is the authoritative record.</p>
 </div>
 </body>
 </html>
